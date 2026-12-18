@@ -17,7 +17,8 @@
   --logo-dot: #e8c78a;
 
   --card-bg: rgba(255, 255, 255, 0.045);
-  --card-bg-strong: rgba(20, 25, 44, 0.84);
+  --today-card-bg: linear-gradient(155deg, rgba(28, 34, 62, 0.88) 0%, rgba(16, 20, 38, 0.90) 100%);
+  --card-bg-strong: rgba(20, 25, 44, 0.90);
   --list-card-bg: rgba(22, 27, 46, 0.72);
   --card-border: rgba(255, 255, 255, 0.09);
   --card-shadow: 0 26px 64px -18px rgba(0, 0, 0, 0.72), inset 0 1px 0 rgba(255, 255, 255, 0.07);
@@ -85,6 +86,7 @@ html.light {
   --logo-dot: #c9963b;
 
   --card-bg: rgba(255, 255, 255, 0.86);
+  --today-card-bg: linear-gradient(155deg, rgba(255, 255, 255, 0.95) 0%, rgba(242, 244, 252, 0.96) 100%);
   --card-bg-strong: rgba(255, 255, 255, 0.96);
   --list-card-bg: rgba(255, 255, 255, 0.90);
   --card-border: rgba(15, 23, 42, 0.09);
@@ -200,6 +202,7 @@ body {
   z-index: -2;
   overflow: hidden;
   pointer-events: none;
+  contain: strict;
   background: linear-gradient(180deg, var(--bg-base) 0%, var(--bg-mid) 52%, var(--bg-end) 100%);
   transition: background 0.35s ease;
 }
@@ -207,42 +210,41 @@ body {
 .aurora-orb {
   position: absolute;
   border-radius: 9999px;
-  filter: blur(72px);
   will-change: transform;
-  opacity: 0.9;
+  opacity: 0.95;
 }
 
 .aurora-orb--1 {
-  width: 72vw;
-  height: 72vw;
-  max-width: 520px;
-  max-height: 520px;
-  top: -16%;
-  right: -18%;
-  background: radial-gradient(circle, var(--glow-top-right) 0%, transparent 70%);
-  animation: auroraDrift1 22s ease-in-out infinite alternate;
+  width: 96vw;
+  height: 96vw;
+  max-width: 680px;
+  max-height: 680px;
+  top: -22%;
+  right: -24%;
+  background: radial-gradient(circle, var(--glow-top-right) 0%, transparent 66%);
+  animation: auroraDrift1 26s ease-in-out infinite alternate;
 }
 
 .aurora-orb--2 {
-  width: 80vw;
-  height: 80vw;
-  max-width: 560px;
-  max-height: 560px;
-  top: 32%;
-  left: -24%;
-  background: radial-gradient(circle, var(--glow-center) 0%, transparent 72%);
-  animation: auroraDrift2 26s ease-in-out infinite alternate;
+  width: 108vw;
+  height: 108vw;
+  max-width: 740px;
+  max-height: 740px;
+  top: 26%;
+  left: -30%;
+  background: radial-gradient(circle, var(--glow-center) 0%, transparent 68%);
+  animation: auroraDrift2 30s ease-in-out infinite alternate;
 }
 
 .aurora-orb--3 {
-  width: 65vw;
-  height: 65vw;
-  max-width: 460px;
-  max-height: 460px;
-  bottom: -14%;
-  right: -10%;
-  background: radial-gradient(circle, var(--glow-bottom-left) 0%, transparent 72%);
-  animation: auroraDrift3 19s ease-in-out infinite alternate;
+  width: 88vw;
+  height: 88vw;
+  max-width: 620px;
+  max-height: 620px;
+  bottom: -20%;
+  right: -18%;
+  background: radial-gradient(circle, var(--glow-bottom-left) 0%, transparent 68%);
+  animation: auroraDrift3 24s ease-in-out infinite alternate;
 }
 
 @keyframes auroraDrift1 {
@@ -314,8 +316,8 @@ html.light .noise-overlay {
   justify-content: space-between;
   border-bottom: 1px solid var(--header-border);
   background: var(--header-bg);
-  backdrop-filter: blur(18px);
-  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 .header-left {
@@ -490,15 +492,22 @@ html.light .brand-dot { text-shadow: none; }
   padding: 22px 22px 24px;
   display: flex;
   flex-direction: column;
+  background: var(--today-card-bg);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
   border-color: color-mix(in srgb, var(--cat-border) 58%, var(--card-border));
   box-shadow:
     0 26px 64px -20px rgba(0, 0, 0, 0.72),
     0 0 42px -18px var(--cat-glow),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
-  transform-style: preserve-3d;
+    inset 0 1px 0 rgba(255, 255, 255, 0.10);
+  transform: perspective(900px) rotateX(0deg) rotateY(0deg);
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.35s ease, box-shadow 0.35s ease;
+  touch-action: pan-y;
   will-change: transform;
+}
+
+.today-card.is-tilting {
+  transition: border-color 0.35s ease, box-shadow 0.35s ease;
 }
 
 html.light .today-card {
@@ -1206,8 +1215,8 @@ html.light .setting-row.danger .setting-title { color: #dc2626; }
   height: calc(68px + env(safe-area-inset-bottom, 0px));
   padding: 6px 10px env(safe-area-inset-bottom, 6px);
   background: var(--nav-bg);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
   border-top: 1px solid var(--nav-border);
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1247,8 +1256,8 @@ html.light .setting-row.danger .setting-title { color: #dc2626; }
   inset: 0;
   z-index: 50;
   background: rgba(5, 7, 15, 0.74);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1428,6 +1437,22 @@ html.light .modal-error { color: #dc2626; }
 .toast.show { opacity: 1; transform: translate(-50%, 0); }
 
 .hidden { display: none !important; }
+
+/* Performance optimizations for mobile touch devices */
+@media (hover: none), (pointer: coarse) {
+  .noise-overlay {
+    display: none;
+  }
+  .aurora-orb {
+    animation: none;
+    will-change: auto;
+  }
+  .glass-card {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    background: var(--list-card-bg);
+  }
+}
 
 /* =========================================
    Accessibility: Reduced Motion

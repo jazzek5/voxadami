@@ -438,9 +438,11 @@ async function syncToCloud() {
     if (resp && resp.ok) {
       setSyncStatus('synced');
     } else {
+      console.warn('VOX Adami sync error:', resp);
       setSyncStatus('error');
     }
-  } catch {
+  } catch (err) {
+    console.warn('VOX Adami sync error:', err);
     setSyncStatus('error');
   }
 }
@@ -471,9 +473,11 @@ async function pullFromCloud() {
       openAuthModal('Sesja wygasła. Wpisz swój nick i poprawny PIN.');
       setSyncStatus('error');
     } else {
+      console.warn('VOX Adami sync error:', resp);
       setSyncStatus('error');
     }
-  } catch {
+  } catch (err) {
+    console.warn('VOX Adami sync error:', err);
     setSyncStatus('error');
   }
 }
@@ -623,39 +627,156 @@ function initCard3DEffect() {
   const card = document.getElementById('todayCard');
   if (!card) return;
 
-  function applyTilt(rx, ry, gx, gy, glareOpacity) {
-    card.style.setProperty('--rx', `${rx.toFixed(2)}deg`);
-    card.style.setProperty('--ry', `${ry.toFixed(2)}deg`);
-    card.style.setProperty('--gx', `${gx.toFixed(1)}%`);
-    card.style.setProperty('--gy', `${gy.toFixed(1)}%`);
-    card.style.setProperty('--glare-opacity', String(glareOpacity));
+  let targetRx = 0;
+  let targetRy = 0;
+  let targetGx = 50;
+  let targetGy = 50;
+  let targetGlare = 0;
+
+  let curRx = 0;
+  let curRy = 0;
+  let curGx = 50;
+  let curGy = 50;
+  let curGlare = 0;
+
+  let rafId = null;
+  let gyroActive = false;
+  let gyroStarted = false;
+  let gyroPermissionAsked = false;
+  let baseBeta = null;
+  let baseGamma = null;
+
+  function renderTiltFrame() {
+    if (document.hidden || currentTab !== 'today') {
+      rafId = null;
+      return;
+    }
+
+    const lerp = 0.16;
+    curRx += (targetRx - curRx) * lerp;
+    curRy += (targetRy - curRy) * lerp;
+    curGx += (targetGx - curGx) * lerp;
+    curGy += (targetGy - curGy) * lerp;
+    curGlare += (targetGlare - curGlare) * lerp;
+
+    const settled =
+      Math.abs(targetRx - curRx) < 0.03 &&
+      Math.abs(targetRy - curRy) < 0.03 &&
+      Math.abs(targetGlare - curGlare) < 0.01;
+
+    if (settled) {
+      curRx = targetRx;
+      curRy = targetRy;
+      curGx = targetGx;
+      curGy = targetGy;
+      curGlare = targetGlare;
+    }
+
+    card.style.transform = `perspective(900px) rotateX(${curRx.toFixed(2)}deg) rotateY(${curRy.toFixed(2)}deg)`;
+    card.style.setProperty('--gx', `${curGx.toFixed(1)}%`);
+    card.style.setProperty('--gy', `${curGy.toFixed(1)}%`);
+    card.style.setProperty('--glare-opacity', curGlare.toFixed(3));
+
+    if (!settled) {
+      rafId = requestAnimationFrame(renderTiltFrame);
+    } else {
+      rafId = null;
+      if (targetGlare === 0) card.classList.remove('is-tilting');
+    }
   }
 
-  card.addEventListener('pointermove', (e) => {
+  function scheduleTilt(rx, ry, gx, gy, glareOpacity) {
+    targetRx = rx;
+    targetRy = ry;
+    targetGx = gx;
+    targetGy = gy;
+    targetGlare = glareOpacity;
+    if (glareOpacity > 0) card.classList.add('is-tilting');
+    if (!rafId && !document.hidden && currentTab === 'today') {
+      rafId = requestAnimationFrame(renderTiltFrame);
+    }
+  }
+
+  function resetTilt() {
+    if (!gyroActive) {
+      scheduleTilt(0, 0, 50, 50, 0);
+    }
+  }
+
+  // Dotyk + mysz (działa od razu na każdym telefonie i komputerze)
+  function handlePointerInput(e) {
+    if (e.target && e.target.closest('button')) return;
     const rect = card.getBoundingClientRect();
     if (!rect.width || !rect.height) return;
     const x = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
     const y = Math.min(1, Math.max(0, (e.clientY - rect.top) / rect.height));
-    const rx = (0.5 - y) * 9;
-    const ry = (x - 0.5) * 9;
-    applyTilt(rx, ry, x * 100, y * 100, 1);
-  });
+    const strength = e.pointerType === 'touch' ? 11 : 9;
+    const rx = (0.5 - y) * strength * 2;
+    const ry = (x - 0.5) * strength * 2;
+    scheduleTilt(rx, ry, x * 100, y * 100, 1);
+  }
 
-  card.addEventListener('pointerleave', () => {
-    applyTilt(0, 0, 50, 50, 0);
-  });
+  card.addEventListener('pointerdown', handlePointerInput, { passive: true });
+  card.addEventListener('pointermove', handlePointerInput, { passive: true });
+  card.addEventListener('pointerup', resetTilt, { passive: true });
+  card.addEventListener('pointercancel', resetTilt, { passive: true });
+  card.addEventListener('pointerleave', resetTilt, { passive: true });
 
-  // Subtelna reakcja na przechylenie telefonu (bez nachalnego popupu na iOS)
-  if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission !== 'function') {
+  // Żyroskop (Android + iOS 13+ z automatyczną kalibracją kąta trzymania telefonu)
+  function startGyroListener() {
+    if (gyroStarted) return;
+    gyroStarted = true;
     window.addEventListener('deviceorientation', (e) => {
-      if (currentTab !== 'today' || e.beta === null || e.gamma === null) return;
-      const ry = Math.max(-7, Math.min(7, e.gamma * 0.25));
-      const rx = Math.max(-7, Math.min(7, (e.beta - 42) * 0.2));
-      const gx = 50 + (ry / 7) * 35;
-      const gy = 50 - (rx / 7) * 35;
-      applyTilt(rx, ry, gx, gy, 0.72);
+      if (document.hidden || currentTab !== 'today' || e.beta === null || e.gamma === null) return;
+      if (baseBeta === null || baseGamma === null) {
+        baseBeta = e.beta;
+        baseGamma = e.gamma;
+      }
+      gyroActive = true;
+      const dGamma = e.gamma - baseGamma;
+      const dBeta = e.beta - baseBeta;
+      const ry = Math.max(-10, Math.min(10, dGamma * 0.42));
+      const rx = Math.max(-10, Math.min(10, -dBeta * 0.38));
+      const gx = 50 + (ry / 10) * 38;
+      const gy = 50 - (rx / 10) * 38;
+      const glare = Math.min(0.92, 0.25 + (Math.abs(rx) + Math.abs(ry)) * 0.045);
+      scheduleTilt(rx, ry, gx, gy, glare);
     }, { passive: true });
   }
+
+  function maybeRequestIOSGyroPermission() {
+    if (gyroPermissionAsked) return;
+    gyroPermissionAsked = true;
+    if (window.DeviceOrientationEvent && typeof DeviceOrientationEvent.requestPermission === 'function') {
+      DeviceOrientationEvent.requestPermission()
+        .then((res) => {
+          if (res === 'granted') startGyroListener();
+        })
+        .catch(() => {});
+    }
+  }
+
+  if (window.DeviceOrientationEvent) {
+    if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+      // iOS 13+: wymagane wywołanie w reakcji na pierwszy gest użytkownika
+      const revealBtn = document.getElementById('revealOverlay');
+      if (revealBtn) revealBtn.addEventListener('click', maybeRequestIOSGyroPermission, { once: true });
+      card.addEventListener('pointerdown', maybeRequestIOSGyroPermission, { once: true, passive: true });
+    } else {
+      startGyroListener();
+    }
+  }
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden && rafId) {
+      cancelAnimationFrame(rafId);
+      rafId = null;
+    } else if (!document.hidden) {
+      // Ponowna kalibracja po powrocie do aplikacji
+      baseBeta = null;
+      baseGamma = null;
+    }
+  });
 }
 
 // =====================================================

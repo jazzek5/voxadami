@@ -1,7 +1,7 @@
 // =====================================================
 // VOX Adami — Service Worker (Offline Cache)
 // =====================================================
-const CACHE_NAME = 'vox-adami-v1';
+const CACHE_NAME = 'vox-adami-v2';
 
 const APP_SHELL = [
   './',

@@ -23,8 +23,25 @@ const SHEET_USERS = 'Users';
 const SHEET_PROPOSALS = 'Proposals';
 const ALLOWED_TAGS = ['Neurologia', 'Humor', 'Filozofia', 'Oddział', 'Relacje'];
 
+function getSpreadsheet_() {
+  const active = SpreadsheetApp.getActiveSpreadsheet();
+  if (active) return active;
+
+  const props = PropertiesService.getScriptProperties();
+  const savedId = props.getProperty('SPREADSHEET_ID');
+  if (savedId) {
+    try {
+      return SpreadsheetApp.openById(savedId);
+    } catch {}
+  }
+
+  const created = SpreadsheetApp.create('VOX Adami Backend');
+  props.setProperty('SPREADSHEET_ID', created.getId());
+  return created;
+}
+
 function getOrCreateSheets_() {
-  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const ss = getSpreadsheet_();
 
   let users = ss.getSheetByName(SHEET_USERS);
   if (!users) {
