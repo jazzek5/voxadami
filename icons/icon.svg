@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <radialGradient id="bgGlow1" cx="82%" cy="18%" r="58%">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#0b0e1a" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="bgGlow2" cx="18%" cy="86%" r="52%">
+      <stop offset="0%" stop-color="#8b7cf6" stop-opacity="0.34" />
+      <stop offset="100%" stop-color="#0b0e1a" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="baseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0e1224" />
+      <stop offset="100%" stop-color="#080a14" />
+    </linearGradient>
+    <linearGradient id="ringStroke" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#a5b4fc" stop-opacity="0.45" />
+      <stop offset="50%" stop-color="#ffffff" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#e8c78a" stop-opacity="0.42" />
+    </linearGradient>
+    <linearGradient id="goldDot" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f6e0b3" />
+      <stop offset="100%" stop-color="#d4a44e" />
+    </linearGradient>
+  </defs>
+
+  <rect width="512" height="512" rx="112" fill="url(#baseGrad)" />
+  <rect width="512" height="512" rx="112" fill="url(#bgGlow1)" />
+  <rect width="512" height="512" rx="112" fill="url(#bgGlow2)" />
+
+  <rect x="44" y="44" width="424" height="424" rx="84" fill="rgba(255,255,255,0.03)" stroke="url(#ringStroke)" stroke-width="2.5" />
+
+  <!-- Monogram VA -->
+  <text x="234" y="314" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="184" font-weight="500" letter-spacing="-6" fill="#f5f6fa">V<tspan font-style="italic" font-weight="400" dx="-10">A</tspan></text>
+
+  <!-- Golden dot -->
+  <circle cx="388" cy="296" r="18" fill="url(#goldDot)" />
+  <circle cx="388" cy="296" r="30" fill="#e8c78a" opacity="0.18" />
+
+  <!-- Subtle quote accent -->
+  <rect x="196" y="366" width="120" height="3" rx="1.5" fill="rgba(165,180,252,0.38)" />
+</svg>

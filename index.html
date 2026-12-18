@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="pl" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="robots" content="noindex, nofollow" />
+  <meta name="description" content="Codzienna dawka powiedzeń Adama. Jedno ekskluzywne hasło dnia bez powtórek." />
+  <meta name="theme-color" id="metaThemeColor" content="#0b0e1a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="VOX Adami" />
+
+  <!-- Open Graph (ładny podgląd linku na WhatsApp / Signal / Messenger) -->
+  <meta property="og:title" content="VOX Adami — Hasło dnia" />
+  <meta property="og:description" content="Codzienna dawka powiedzeń Adama. Odkryj dzisiejsze hasło." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./icons/og-image.png" />
+
+  <title>VOX Adami</title>
+
+  <!-- PWA Manifest & Icons -->
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png" />
+
+  <!-- Google Fonts: Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+
+  <script src="./quotes.js" defer></script>
+  <script src="./card-generator.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <!-- Animowana aurora w tle + subtelna faktura szumu -->
+  <div class="ambient-bg" aria-hidden="true">
+    <div class="aurora-orb aurora-orb--1"></div>
+    <div class="aurora-orb aurora-orb--2"></div>
+    <div class="aurora-orb aurora-orb--3"></div>
+  </div>
+  <div class="noise-overlay" aria-hidden="true"></div>
+
+  <div class="app-shell">
+
+    <!-- ==================== TAB 1: DZISIAJ ==================== -->
+    <section id="view-today" class="tab-view active" aria-label="Dzisiaj">
+      <header class="header">
+        <div class="header-left">
+          <button id="menuBtn" class="icon-btn ghost" type="button" aria-label="O aplikacji">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+          <div class="brand">
+            <span class="brand-vox">VOX</span>
+            <span class="brand-adami">Adami</span>
+            <span class="brand-dot" aria-hidden="true">•</span>
+          </div>
+        </div>
+        <div class="header-right">
+          <button class="icon-btn theme-btn themeToggleBtn" type="button" aria-label="Przełącz motyw">
+            <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.35 14.35A8.5 8.5 0 0 1 9.65 3.65a7 7 0 1 0 10.7 10.7Z" />
+              <path d="M16.5 4.5v3M15 6h3" stroke-width="1.6" />
+            </svg>
+            <svg class="icon-sun hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="content center-card">
+        <div class="today-card-wrap">
+          <article id="todayCard" class="glass-card today-card is-locked" data-tag="Neurologia">
+            <div class="card-glare" aria-hidden="true"></div>
+
+            <div class="card-top">
+              <div class="date-wrap">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="18" rx="3" />
+                  <path d="M16 2v4M8 2v4M3 10h18" />
+                </svg>
+                <time id="todayDate" class="date-text">Ładowanie daty…</time>
+              </div>
+              <span id="todayBadge" class="pill-badge">#1 / 152</span>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="card-meta-row">
+              <span id="todayTag" class="tag-pill" data-tag="Neurologia">Neurologia</span>
+            </div>
+
+            <div class="today-body-wrap">
+              <div id="todayBody" class="today-body">
+                <svg class="quote-mark-svg" width="52" height="38" viewBox="0 0 54 40" fill="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="lavenderQuoteGrad" x1="0" y1="0" x2="0" y2="40" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#f0effe" />
+                      <stop offset="55%" stop-color="#a59bf9" />
+                      <stop offset="100%" stop-color="#6366f1" />
+                    </linearGradient>
+                  </defs>
+                  <path d="M14.2 38C6.6 38 2 32.8 2 24.4C2 13.6 9.4 5.2 21.6 1.8L23.4 5.6C16.2 8.2 12.6 12.8 11.8 18.8C12.8 18.4 13.9 18.2 15.1 18.2C20.5 18.2 24.4 22.1 24.4 27.6C24.4 33.7 19.9 38 14.2 38ZM42.2 38C34.6 38 30 32.8 30 24.4C30 13.6 37.4 5.2 49.6 1.8L51.4 5.6C44.2 8.2 40.6 12.8 39.8 18.8C40.8 18.4 41.9 18.2 43.1 18.2C48.5 18.2 52.4 22.1 52.4 27.6C52.4 33.7 47.9 38 42.2 38Z" fill="url(#lavenderQuoteGrad)" />
+                </svg>
+                <blockquote id="todayQuoteText" class="today-quote">…</blockquote>
+              </div>
+
+              <!-- Rytuał dziennego odkrywania -->
+              <button id="revealOverlay" class="reveal-overlay" type="button" aria-label="Dotknij, aby odkryć dzisiejsze hasło">
+                <span class="reveal-seal" aria-hidden="true">VOX<span class="reveal-seal-dot">•</span></span>
+                <span class="reveal-label">Dotknij, aby odkryć</span>
+                <span class="reveal-sub">Dzisiejsze hasło Adama czeka</span>
+              </button>
+            </div>
+
+            <div class="divider"></div>
+
+            <div class="today-footer">
+              <div class="actions-row">
+                <button id="copyTodayBtn" class="primary-btn" type="button">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="9" y="9" width="13" height="13" rx="2.5" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                  </svg>
+                  <span>Kopiuj</span>
+                </button>
+
+                <button id="cardPngTodayBtn" class="circle-btn" type="button" aria-label="Generuj kartę PNG" title="Karta PNG">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="3" width="18" height="18" rx="3" />
+                    <circle cx="9" cy="9" r="1.5" />
+                    <path d="M21 15l-5-5L5 21" />
+                  </svg>
+                </button>
+
+                <button id="shareTodayBtn" class="circle-btn" type="button" aria-label="Udostępnij hasło" title="Udostępnij tekst">
+                  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="18" cy="5" r="2.5" />
+                    <circle cx="6" cy="12" r="2.5" />
+                    <circle cx="18" cy="19" r="2.5" />
+                    <path d="M8.3 10.7l7.4-4.4M8.3 13.3l7.4 4.4" />
+                  </svg>
+                </button>
+
+                <button id="bookmarkTodayBtn" class="circle-btn" type="button" aria-label="Zapisz w ulubionych" title="Ulubione">
+                  <svg id="todayBookmarkIcon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v17l-7-4-7 4V4z" />
+                  </svg>
+                </button>
+              </div>
+
+              <div class="countdown-row">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+                  <circle cx="12" cy="12" r="9" />
+                  <path d="M12 7v5l3 2" />
+                </svg>
+                <span>Następne hasło za</span>
+                <span id="countdown" class="countdown-time">00:00:00</span>
+              </div>
+
+              <div class="progress-track" aria-hidden="true">
+                <div id="dayProgress" class="progress-fill"></div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </main>
+    </section>
+
+    <!-- ==================== TAB 2: ARCHIWUM ==================== -->
+    <section id="view-archive" class="tab-view" aria-label="Archiwum haseł">
+      <header class="header">
+        <div class="header-left">
+          <button class="icon-btn ghost back-to-today" type="button" aria-label="Wróć do dzisiaj">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+          <h1 class="page-title">Archiwum haseł <span class="brand-dot" aria-hidden="true">•</span></h1>
+        </div>
+        <div class="header-right">
+          <button id="archiveMonthShortcut" class="icon-btn" type="button" aria-label="Filtruj po bieżącym miesiącu">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="3" y="4" width="18" height="18" rx="3" />
+              <path d="M16 2v4M8 2v4M3 10h18" />
+            </svg>
+          </button>
+          <button id="archiveResetFilter" class="icon-btn" type="button" aria-label="Pokaż wszystkie">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round">
+              <path d="M4 6h16M7 12h10M10 18h4" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div class="search-box">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" />
+          </svg>
+          <input id="archiveSearch" class="search-input" type="search" placeholder="Szukaj haseł…" />
+        </div>
+
+        <div id="archiveFilters" class="filter-scroll" role="tablist" aria-label="Filtry archiwum"></div>
+
+        <div id="archiveList" class="quote-list"></div>
+      </main>
+    </section>
+
+    <!-- ==================== TAB 3: ULUBIONE ==================== -->
+    <section id="view-favorites" class="tab-view" aria-label="Ulubione hasła">
+      <header class="header">
+        <div class="header-left">
+          <button class="icon-btn ghost back-to-today" type="button" aria-label="Wróć do dzisiaj">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+          <h1 class="page-title">Ulubione hasła <span class="brand-dot" aria-hidden="true">•</span></h1>
+        </div>
+        <div class="header-right">
+          <button id="favSearchToggle" class="icon-btn" type="button" aria-label="Szukaj w ulubionych">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+              <circle cx="11" cy="11" r="7" />
+              <path d="M20 20l-3.5-3.5" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <div id="favSearchWrap" class="search-box hidden">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7" />
+            <path d="M20 20l-3.5-3.5" />
+          </svg>
+          <input id="favSearch" class="search-input" type="search" placeholder="Szukaj w ulubionych…" />
+        </div>
+
+        <div class="summary-bar">
+          <div class="summary-left">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M6 4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v17l-7-4-7 4V4z" />
+            </svg>
+            <span id="favCountLabel">Zapisano: 0 haseł</span>
+          </div>
+          <button id="favSortBtn" class="sort-btn" type="button">Najnowsze ↓</button>
+        </div>
+
+        <div id="favoritesList" class="quote-list"></div>
+      </main>
+    </section>
+
+    <!-- ==================== TAB 4: PROFIL ==================== -->
+    <section id="view-profile" class="tab-view" aria-label="Mój profil">
+      <header class="header">
+        <div class="header-left">
+          <button class="icon-btn ghost back-to-today" type="button" aria-label="Wróć do dzisiaj">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M15 18l-6-6 6-6" />
+            </svg>
+          </button>
+          <h1 class="page-title">Mój profil <span class="brand-dot" aria-hidden="true">•</span></h1>
+        </div>
+        <div class="header-right">
+          <button id="profileAboutBtn" class="icon-btn" type="button" aria-label="Informacje o aplikacji">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="9" />
+              <path d="M12 16v-4M12 8h.01" />
+            </svg>
+          </button>
+          <button class="icon-btn theme-btn themeToggleBtn" type="button" aria-label="Przełącz motyw">
+            <svg class="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M20.35 14.35A8.5 8.5 0 0 1 9.65 3.65a7 7 0 1 0 10.7 10.7Z" />
+            </svg>
+            <svg class="icon-sun hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="12" cy="12" r="4" />
+              <path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32l1.41 1.41M2 12h2m16 0h2M4.93 19.07l1.41-1.41m11.32-11.32l1.41-1.41" />
+            </svg>
+          </button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- Karta użytkownika (tylko bieżące konto) -->
+        <div class="glass-card user-card">
+          <div id="userAvatar" class="avatar">V</div>
+          <div class="user-info">
+            <h2 id="userNameText" class="user-name">Użytkownik</h2>
+            <p class="user-sub">
+              <span id="syncDot" class="sync-dot"></span>
+              <span id="syncStatusText">Tryb lokalny</span>
+            </p>
+          </div>
+        </div>
+
+        <!-- Karta postępu -->
+        <div class="glass-card progress-card">
+          <h3 class="progress-card-title">Twoja podróż z hasłami</h3>
+
+          <div class="ring-wrap">
+            <svg width="148" height="148" viewBox="0 0 148 148">
+              <defs>
+                <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#6366f1" />
+                  <stop offset="100%" stop-color="#a78bfa" />
+                </linearGradient>
+              </defs>
+              <circle cx="74" cy="74" r="62" fill="none" stroke="rgba(148,163,184,0.18)" stroke-width="10" />
+              <circle id="progressRingCircle" cx="74" cy="74" r="62" fill="none" stroke="url(#ringGrad)" stroke-width="10" stroke-linecap="round" stroke-dasharray="389.56" stroke-dashoffset="389.56" />
+            </svg>
+            <div class="ring-center">
+              <span id="ringCount" class="ring-count">0 / 152</span>
+              <span class="ring-label">haseł odkrytych</span>
+              <span id="ringPct" class="ring-pct">0%</span>
+            </div>
+          </div>
+
+          <div class="streak-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M13.5 2s1.5 3.2 0 5.5c-.8 1.2-2.2 1.8-2.2 3.3 0 1.3 1 2.2 2.2 2.2 1.8 0 3.2-1.8 2.8-4.2C18.8 10.6 20 13.4 20 15.8 20 19.8 16.4 22 12 22s-8-2.5-8-6.8C4 10.5 8.5 7 10.2 5c.9-1.1 2.2-2.2 3.3-3z" />
+            </svg>
+            <span id="streakText">1 dzień z rzędu</span>
+          </div>
+
+          <div class="stat-grid">
+            <div class="stat-tile">
+              <div class="stat-tile-label">Zapisane hasła</div>
+              <div id="statSaved" class="stat-tile-value">0</div>
+            </div>
+            <div class="stat-tile">
+              <div class="stat-tile-label">Odkryte dni</div>
+              <div id="statRead" class="stat-tile-value">0</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Ustawienia -->
+        <div class="glass-card settings-card">
+          <button id="proposeQuoteRow" class="setting-row accent" type="button">
+            <div class="setting-left">
+              <span class="setting-title">Zaproponuj cytat Adama</span>
+              <span class="setting-sub">Wyślij nowe powiedzenie do weryfikacji</span>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14" /></svg>
+          </button>
+
+          <button id="installAppRow" class="setting-row hidden" type="button">
+            <div class="setting-left">
+              <span class="setting-title">Zainstaluj aplikację na telefonie</span>
+              <span id="installAppSub" class="setting-sub">Dodaj ikonę VOX Adami do ekranu głównego</span>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" /></svg>
+          </button>
+
+          <button id="shareAppRow" class="setting-row" type="button">
+            <div class="setting-left">
+              <span class="setting-title">Udostępnij aplikację znajomym</span>
+              <span class="setting-sub">Wyślij link do VOX Adami</span>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 18l6-6-6-6" /></svg>
+          </button>
+
+          <button id="exportDataRow" class="setting-row" type="button">
+            <div class="setting-left">
+              <span class="setting-title">Eksportuj dane (JSON)</span>
+              <span class="setting-sub">Pobierz kopię archiwum i ulubionych</span>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 18l6-6-6-6" /></svg>
+          </button>
+
+          <button id="importDataRow" class="setting-row" type="button">
+            <div class="setting-left">
+              <span class="setting-title">Importuj dane (JSON)</span>
+              <span class="setting-sub">Wczytaj kopię zapasową z pliku</span>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 18l6-6-6-6" /></svg>
+          </button>
+          <input id="importFileInput" type="file" accept="application/json,.json" class="hidden" />
+
+          <button id="logoutRow" class="setting-row" type="button">
+            <div class="setting-left">
+              <span class="setting-title">Wyloguj się z tego urządzenia</span>
+              <span class="setting-sub">Przełącz na swoje konto na innym telefonie</span>
+            </div>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" /></svg>
+          </button>
+
+          <button id="resetDataRow" class="setting-row danger" type="button">
+            <div class="setting-left">
+              <span class="setting-title">Resetuj dane lokalne</span>
+              <span class="setting-sub">Wyczyść pamięć na tym urządzeniu</span>
+            </div>
+          </button>
+        </div>
+      </main>
+    </section>
+
+    <!-- ==================== FIXED BOTTOM NAVIGATION ==================== -->
+    <nav class="bottom-nav" aria-label="Nawigacja główna">
+      <button class="nav-item active" data-tab="today" type="button">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+          <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+        </svg>
+        <span>Dzisiaj</span>
+      </button>
+
+      <button class="nav-item" data-tab="archive" type="button">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <rect x="3" y="4" width="18" height="4" rx="1" />
+          <path d="M5 8v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8M10 12h4" />
+        </svg>
+        <span>Archiwum</span>
+      </button>
+
+      <button class="nav-item" data-tab="favorites" type="button">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.6l-1-1a5.5 5.5 0 0 0-7.8 7.8l1 1L12 21l7.8-7.6 1-1a5.5 5.5 0 0 0 0-7.8z" />
+        </svg>
+        <span>Ulubione</span>
+      </button>
+
+      <button class="nav-item" data-tab="profile" type="button">
+        <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="8" r="4" />
+          <path d="M4 20c0-4 4-6 8-6s8 2 8 6" />
+        </svg>
+        <span>Profil</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- ==================== MODAL: LOGOWANIE / REJESTRACJA (NICK + PIN) ==================== -->
+  <div id="authModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card">
+      <div class="brand" style="justify-content:center; margin-bottom:10px;">
+        <span class="brand-vox" style="font-size:18px;">VOX</span>
+        <span class="brand-adami" style="font-size:20px;">Adami</span>
+        <span class="brand-dot" aria-hidden="true">•</span>
+      </div>
+      <h2 id="authModalTitle" class="modal-title">Twoje konto</h2>
+      <p class="modal-desc" style="margin-top:4px;">
+        Wpisz swój nick i 4-cyfrowy PIN. Zapamiętamy je na tym urządzeniu — nie musisz logować się ponownie.
+      </p>
+
+      <form id="authForm" autocomplete="off" novalidate>
+        <label class="field-label" for="authNickInput">Nick</label>
+        <input id="authNickInput" class="modal-input" type="text" maxlength="24" placeholder="np. Maciek" autocapitalize="words" />
+
+        <label class="field-label" for="authPinInput">4-cyfrowy PIN</label>
+        <input id="authPinInput" class="modal-input pin-input" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" placeholder="••••" />
+
+        <div id="authError" class="modal-error" role="alert"></div>
+
+        <button id="authSubmitBtn" class="primary-btn" type="submit" style="width:100%;">
+          Wejdź do VOX Adami
+        </button>
+      </form>
+
+      <p id="authModeNote" class="auth-note">
+        Nowy nick automatycznie założy Twoje prywatne konto. Widzisz wyłącznie własne dane.
+      </p>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: ZAPROPONUJ CYTAT ADAMA ==================== -->
+  <div id="proposeModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="proposeModalTitle">
+    <div class="modal-card">
+      <button id="closeProposeBtn" class="modal-close" type="button" aria-label="Zamknij">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+      <h3 id="proposeModalTitle" class="modal-title">Zaproponuj cytat Adama</h3>
+      <p class="modal-desc" style="margin-top:4px;">
+        Wpisz nowe powiedzenie — po weryfikacji trafi do bazy aplikacji.
+      </p>
+
+      <form id="proposeForm" novalidate>
+        <label class="field-label" for="proposeTextInput">Treść cytatu</label>
+        <textarea id="proposeTextInput" class="modal-textarea" maxlength="600" placeholder="Np. Neurologia to jest sztuka…"></textarea>
+
+        <span class="field-label">Kategoria</span>
+        <div id="proposeTagPicker" class="tag-picker" role="radiogroup" aria-label="Wybierz kategorię"></div>
+
+        <div id="proposeError" class="modal-error" role="alert"></div>
+
+        <div class="modal-actions">
+          <button id="downloadProposalsBtn" class="mini-btn hidden" type="button" style="height:40px; padding:0 14px;">Pobierz JSON</button>
+          <button id="proposeSubmitBtn" class="primary-btn" type="submit" style="height:42px; padding:0 22px;">Wyślij propozycję</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: O APLIKACJI ==================== -->
+  <div id="aboutModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="aboutModalTitle">
+    <div class="modal-card">
+      <button id="closeAboutBtn" class="modal-close" type="button" aria-label="Zamknij">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18" /></svg>
+      </button>
+      <div id="aboutModalTitle" class="brand" style="justify-content:center;">
+        <span class="brand-vox" style="font-size:18px;">VOX</span>
+        <span class="brand-adami" style="font-size:20px;">Adami</span>
+        <span class="brand-dot" aria-hidden="true">•</span>
+      </div>
+      <p class="modal-desc">
+        Codzienna dawka powiedzeń Adama. Aplikacja każdego dnia odkrywa jedno wspólne hasło z deterministycznej talii — bez powtórek aż do wyczerpania całej bazy.
+      </p>
+      <div id="aboutStatsLine" style="font-size:12px; color:var(--text-muted); border-top:1px solid var(--divider); padding-top:12px;">
+        152 unikalne cytaty · tryb offline PWA
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: RESET DANYCH ==================== -->
+  <div id="resetModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="resetModalTitle">
+    <div class="modal-card">
+      <h3 id="resetModalTitle" class="modal-title" style="font-size:18px;">Resetować dane lokalne?</h3>
+      <p class="modal-desc" style="margin-top:6px;">
+        Wyczyści to lokalne archiwum, ulubione i sesję na tym telefonie. Jeśli masz synchronizację w chmurze, po ponownym zalogowaniu dane wrócą.
+      </p>
+      <div class="modal-actions">
+        <button id="cancelResetBtn" class="mini-btn" type="button" style="height:40px; padding:0 16px;">Anuluj</button>
+        <button id="confirmResetBtn" class="primary-btn" type="button" style="height:40px; padding:0 18px; font-size:13px; background:linear-gradient(135deg,#ef4444,#dc2626); border-color:rgba(248,113,113,0.4);">Resetuj</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST ==================== -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#a5b4fc" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M5 13l4 4L19 7" />
+    </svg>
+    <span id="toastText">Skopiowano do schowka!</span>
+  </div>
+</body>
+</html>
